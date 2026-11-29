@@ -23,7 +23,7 @@ int* generateArray(int arraySize) {
 }
 
 //������� ����������� �������
-void copyArray(int* baseArray, int* currentArray, int size) {	
+void copyArray(const int* baseArray, int* currentArray, int size) {	
 	for (int i = 0; i < size; i++) {
 		currentArray[i] = baseArray[i];
 	}
@@ -38,7 +38,7 @@ void printArray(int* array, int arraySize) {
 
 //����� ����������� � ����
 void saveResults(char** names, double* times, char** fileName) {
-	//��� ������� ����� ����������� ��������������
+	//��� ������� ����� ����������� 
 }
 
 //����� ����������� � ���� ������� �� �����
@@ -101,10 +101,34 @@ void mergeSortRec(int* array, int n) {
 
 //���������� �������� - ����������� �������
 void mergeSort(int* array, int arraySize) {
-	printf("Merge sort on %d element array\n", arraySize);
+	printf("Merge iterative sort on %d element array\n", arraySize);
 }
 
 //������� ����������
-void quickSort(int* array, int arraySize) {
+void quickSort(int* array, int left, int right, int arraySize){
+    int pivot = array[(left + right) / 2];
+    int l = left, r = right;
+
+    while(l <= r){
+        while(array[l] < pivot){
+            l++;
+        }
+        while(array[r] > pivot){
+            r--;
+        }
+        if(l <= r){
+            int temp = array[l];
+            array[l] = array[r];
+            array[r] = temp;
+            l++;
+            r--;
+        }
+    }
+    if(left < r){
+        quickSort(array, left, r, arraySize);
+    }
+    if(l < right){
+        quickSort(array, l, right, arraySize);
+    }
 	printf("Quick sort on %d element array\n", arraySize);
 }

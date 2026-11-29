@@ -11,7 +11,7 @@ int main() {
 	clock_t start, end;	//���������� ��� ��������� ������� ���������� ������� ����������
 
 	double times[5];	//������, �������� ������� ���������� ������� ����������
-	char** names;	//��������� ������ �������� ���������� - �������� �������� ����� ���������� ������� ���������� ���������
+	char** names = (char**)malloc(5 * sizeof(char*));	//��������� ������ �������� ���������� - �������� �������� ����� ���������� ������� ���������� ���������
 	//�� �������� �������� ������ ��� ������� ��������!
 
 	printf("Enter size of the array, please: ");
@@ -27,6 +27,8 @@ int main() {
 	end = clock();
 	double timeBubble = ((double)(end - start)) / CLOCKS_PER_SEC;
 	printf("Bubble sort on %d elements took %.6f seconds\n", arraySize, timeBubble);
+	times[0] = timeBubble;
+	names[0] = "Bubble Sort";
 	//�������� ������ � ������� times, names!
 
 	copyArray(baseArray, currentArray, arraySize);
@@ -36,7 +38,9 @@ int main() {
 	mergeSortRec(currentArray, arraySize);
 	end = clock();
 	double timemergeSortRec = ((double)(end - start)) / CLOCKS_PER_SEC;
-	printf("Bubble sort on %d elements took %.6f seconds\n", arraySize, timemergeSortRec);
+	printf("Merge recursive sort on %d elements took %.6f seconds\n", arraySize, timemergeSortRec);
+	times[1] = timemergeSortRec;
+	names[0] = "Merge Sort recursive";
 	//�������� ������ � ������� times, names!
 
 	copyArray(baseArray, currentArray, arraySize);
@@ -46,17 +50,20 @@ int main() {
 	mergeSort(currentArray, arraySize);
 	end = clock();
 	double timemergeSort = ((double)(end - start)) / CLOCKS_PER_SEC;
-	printf("Bubble sort on %d elements took %.6f seconds\n", arraySize, timemergeSort);
+	printf("Merge iterative sort on %d elements took %.6f seconds\n", arraySize, timemergeSort);
+	times[2] = timemergeSort;
+	names[0] = "Merge iterative Sort";
 	//�������� ������ � ������� times, names!
 
 	copyArray(baseArray, currentArray, arraySize);
 
 	//quicksort
+	int left = 0, right = arraySize - 1;
 	start = clock();
-	quickSort(currentArray, arraySize);
+	quickSort(currentArray, left, right, arraySize);
 	end = clock();
 	double timequickSort = ((double)(end - start)) / CLOCKS_PER_SEC;
-	printf("Bubble sort on %d elements took %.6f seconds\n", arraySize, timequickSort);
+	printf("Quick sort on %d elements took %.6f seconds\n", arraySize, timequickSort);
 	//�������� ������ � ������� times, names!
 
 	//������� �������
