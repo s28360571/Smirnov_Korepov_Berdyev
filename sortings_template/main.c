@@ -40,7 +40,7 @@ int main() {
 	double timemergeSortRec = ((double)(end - start)) / CLOCKS_PER_SEC;
 	printf("Merge recursive sort on %d elements took %.6f seconds\n", arraySize, timemergeSortRec);
 	times[1] = timemergeSortRec;
-	names[0] = "Merge Sort recursive";
+	names[1] = "Merge Sort recursive";
 	//�������� ������ � ������� times, names!
 
 	copyArray(baseArray, currentArray, arraySize);
@@ -52,7 +52,7 @@ int main() {
 	double timemergeSort = ((double)(end - start)) / CLOCKS_PER_SEC;
 	printf("Merge iterative sort on %d elements took %.6f seconds\n", arraySize, timemergeSort);
 	times[2] = timemergeSort;
-	names[0] = "Merge iterative Sort";
+	names[2] = "Merge iterative Sort";
 	//�������� ������ � ������� times, names!
 
 	copyArray(baseArray, currentArray, arraySize);
@@ -64,12 +64,14 @@ int main() {
 	end = clock();
 	double timequickSort = ((double)(end - start)) / CLOCKS_PER_SEC;
 	printf("Quick sort on %d elements took %.6f seconds\n", arraySize, timequickSort);
+	times[3] = timemergeSort;
+	names[3] = "Quick Sort";
 	//�������� ������ � ������� times, names!
 
 	//������� �������
 	//printTable(names, times);
 	//��������� ���������� � ����
 	//saveResults(names, times, "result.txt");
-
+	
 	return 0;
 }
