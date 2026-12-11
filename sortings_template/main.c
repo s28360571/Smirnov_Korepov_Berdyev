@@ -69,7 +69,7 @@ int main() {
 	//�������� ������ � ������� times, names!
 
 	//������� �������
-	//printTable(names, times);
+	printTable(names, times);
 	//��������� ���������� � ����
 	//saveResults(names, times, "result.txt");
 	

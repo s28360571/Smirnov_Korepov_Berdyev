@@ -43,7 +43,14 @@ void saveResults(char** names, double* times, char** fileName) {
 
 //����� ����������� � ���� ������� �� �����
 void printTable(char** names, double* times) {
-	//��� ������� ����� ����������� ��������������
+	// printf("%-4s %-20s %s\n", "N_o", "NAME", "TIME");
+	printf("+--------+-------------------------+--------------+\n");
+	printf("| %-6s |    %-20s | %-12s |\n", "NUMBER", "NAME", "TIME");
+	printf("+--------+-------------------------+--------------+\n");
+	for(int i = 0; names[i] != NULL; i++){
+		printf("|   %-2d   | %-20s    | %12.6f |\n", i + 1, names[i], times[i]);
+	}
+	printf("+--------+-------------------------+--------------+\n");
 }
 
 //������� ���������� ����������
