@@ -52,6 +52,16 @@ void printTable(char** names, double* times) {
 
 //���������� ���������
 void bubbleSort(int* array, int arraySize) {
+	int i, j, temp;
+	for(i = 0; i < arraySize; i++){
+		for(j = 0; j < arraySize -  i - 1;j++){
+			if(array[j] > array[j + 1]){
+				temp = array[j];
+				array[j] = array[j + 1];
+				array[j + 1] = temp;
+			}
+		}
+	}
 	printf("Bubble sort on %d element array\n", arraySize);
 }
 
@@ -101,6 +111,15 @@ void mergeSortRec(int* array, int n) {
 
 //���������� �������� - ����������� �������
 void mergeSort(int* array, int arraySize) {
+	// if(arraySize <= 1)
+	// 	return;
+	// int* copy_arr = (int*)malloc(arraySize * sizeof(int));
+	// for(int i = 1; i < arraySize; i *= 2){
+	// 	for(int j = 0; j > arraySize - i; j += 2 * i){
+	// 		int left = j, mid = j, k = 0;
+	// 	}
+	// }
+
 	printf("Merge iterative sort on %d element array\n", arraySize);
 }
 
