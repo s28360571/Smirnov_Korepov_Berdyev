@@ -37,8 +37,20 @@ void printArray(int* array, int arraySize) {
 }
 
 //����� ����������� � ����
-void saveResults(char** names, double* times, char** fileName) {
-	//��� ������� ����� ����������� 
+void saveResults(char** names, double* times, char* fileName) {
+	if(fileName == NULL){
+		return;
+	} 
+    FILE *file = fopen(fileName, "w");
+	if(file == NULL){
+		perror("Error fopen");
+		return;
+	}
+	for(int i = 0; i < 4; i++ ){
+		fprintf(file, "| %-2s | %-2f |\n", names[i], times[i]);
+	}
+	fclose(file); 
+	printf("Results are saved!");
 }
 
 //����� ����������� � ���� ������� �� �����
@@ -47,7 +59,7 @@ void printTable(char** names, double* times) {
 	printf("+--------+-------------------------+--------------+\n");
 	printf("| %-6s |    %-20s | %-12s |\n", "NUMBER", "NAME", "TIME");
 	printf("+--------+-------------------------+--------------+\n");
-	for(int i = 0; names[i] != NULL; i++){
+	for(int i = 0; i < 4 ; i++){
 		printf("|   %-2d   | %-20s    | %12.6f |\n", i + 1, names[i], times[i]);
 	}
 	printf("+--------+-------------------------+--------------+\n");
