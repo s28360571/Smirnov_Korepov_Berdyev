@@ -129,17 +129,48 @@ void mergeSortRec(int* array, int n) {
 }
 
 //���������� �������� - ����������� �������
-void mergeSort(int* array, int arraySize) {
-	// if(arraySize <= 1)
-	// 	return;
-	// int* copy_arr = (int*)malloc(arraySize * sizeof(int));
-	// for(int i = 1; i < arraySize; i *= 2){
-	// 	for(int j = 0; j > arraySize - i; j += 2 * i){
-	// 		int left = j, mid = j, k = 0;
-	// 	}
-	// }
+void mergeSort(int* array, int arraySize){
+    if(arraySize <= 1){
+        return;
+    }
+    int *copy = (int*)malloc(arraySize * sizeof(int));
+    for(int size = 1; size < arraySize; size *= 2){
+        for(int left = 0; left < arraySize - 1; left += 2 * size){
+            int mid = left + size - 1;
+            int right = left + 2 * size - 1;
 
-	printf("Merge iterative sort on %d element array\n", arraySize);
+            if(mid > arraySize - 1){
+                mid = arraySize - 1;
+            }
+            if(right > arraySize - 1){
+                right = arraySize - 1;
+            }
+            if(mid >= right){
+                continue;
+            }
+
+            int i = left, j = mid + 1, k = left;
+            while(i <= mid && j <= right){
+                if(array[i] < array[j]){
+                    copy[k++] = array[i++];
+                }else{
+                    copy[k++] = array[j++];
+                }
+            }
+
+            while(i <= mid){
+                copy[k++] = array[i++];
+            }
+            while(j <= right){
+                copy[k++] = array[j++];
+            }
+            for(int m = left; m <= right; m++){
+                array[m] = copy[m];
+            }
+        }
+    }
+    free(copy);
+    printf("Merge iterative sort on %d elements array\n", arraySize);
 }
 
 //������� ����������
