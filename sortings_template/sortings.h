@@ -46,7 +46,7 @@ void saveResults(char** names, double* times, char* fileName) {
 		perror("Error fopen");
 		return;
 	}
-	for(int i = 0; i < 4; i++ ){
+	for(int i = 0; i < 5; i++ ){
 		fprintf(file, "| %-2s | %-2f |\n", names[i], times[i]);
 	}
 	fclose(file); 
@@ -59,7 +59,7 @@ void printTable(char** names, double* times) {
 	printf("+--------+-------------------------+--------------+\n");
 	printf("| %-6s |    %-20s | %-12s |\n", "NUMBER", "NAME", "TIME");
 	printf("+--------+-------------------------+--------------+\n");
-	for(int i = 0; i < 4 ; i++){
+	for(int i = 0; i < 5 ; i++){
 		printf("|   %-2d   | %-20s    | %12.6f |\n", i + 1, names[i], times[i]);
 	}
 	printf("+--------+-------------------------+--------------+\n");
@@ -200,4 +200,12 @@ void quickSort(int* array, int left, int right, int arraySize){
         quickSort(array, l, right, arraySize);
     }
 	printf("Quick sort on %d element array\n", arraySize);
+}
+
+void ButcherSort(int* array, int arraySize){
+	
+
+
+
+	printf("Batcher's sort on %d element array\n", arraySize);
 }

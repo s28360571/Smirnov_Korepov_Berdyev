@@ -10,8 +10,8 @@ int main() {
 	int arraySize = 0;	//������ �������
 	clock_t start, end;	//���������� ��� ��������� ������� ���������� ������� ����������
 
-	double times[4];	//������, �������� ������� ���������� ������� ����������
-	char** names = (char**)malloc(4 * sizeof(char*));	//��������� ������ �������� ���������� - �������� �������� ����� ���������� ������� ���������� ���������
+	double times[5];	//������, �������� ������� ���������� ������� ����������
+	char** names = (char**)malloc(5 * sizeof(char*));	//��������� ������ �������� ���������� - �������� �������� ����� ���������� ������� ���������� ���������
 	//�� �������� �������� ������ ��� ������� ��������!
 
 	printf("Enter size of the array, please: ");
@@ -67,6 +67,17 @@ int main() {
 	times[3] = timemergeSort;
 	names[3] = "Quick Sort";
 	//�������� ������ � ������� times, names!
+
+	copyArray(baseArray, currentArray, arraySize);
+
+	//Butcher's sort
+	start = clock();
+	ButcherSort(currentArray, arraySize);
+	end = clock();
+	double timebutchersort = ((double)(end - start)) / CLOCKS_PER_SEC;
+	printf("Butcher's sort on %d elements took %.6f seconds\n", arraySize, timemergeSortRec);
+	times[4] = timebutchersort;
+	names[4] = "Butcher's Sort";
 
 	//������� �������
 	printTable(names, times);
