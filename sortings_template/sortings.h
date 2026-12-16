@@ -2,6 +2,7 @@
 #include <time.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <limits.h>
 
 //�������������� �������
 
@@ -203,8 +204,49 @@ void quickSort(int* array, int left, int right, int arraySize){
 }
 
 void ButcherSort(int* array, int arraySize){
-	
+	if(arraySize <= 1){
+		return;
+	}
 
+	int size_dop = 1;
+	while(size_dop < arraySize){
+		size_dop *= 2;
+	}
+	int *arr = (int*)malloc(size_dop * sizeof(int));
+
+	for(int i = 0; i < arraySize; i++){
+		arr[i] = array[i];
+	}
+
+	for(int i = arraySize; i < size_dop; i++){
+		arr[i] = INT_MAX;
+	}
+
+
+
+	for(int size = 1; size < size_dop; size *= 2){
+		for(int n = size; n > 0; n /= 2){
+			for(int i = n % size; i < size_dop; i += n * 2){
+				for(int j = 0; j < n; j++){
+					int index1 = j + i;
+					int index2 = j + i + n;
+
+					if((index1 / (size * 2)) == (index2 / (size * 2))){
+						if(arr[index1] > arr[index2]){
+							int temp = arr[index1];
+							arr[index1] = arr[index2];
+							arr[index2] = temp; 
+						}
+					}
+				}
+			}
+		}
+	}
+
+	for(int i = 0; i < arraySize; i++){
+		array[i] = arr[i];
+	}
+	free(arr);
 
 
 	printf("Batcher's sort on %d element array\n", arraySize);
