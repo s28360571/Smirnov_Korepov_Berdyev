@@ -39,9 +39,6 @@ void printArray(int* array, int arraySize) {
 
 //����� ����������� � ����
 void saveResults(char** names, double* times, char* fileName) {
-	if(fileName == NULL){
-		return;
-	} 
     FILE *file = fopen(fileName, "w");
 	if(file == NULL){
 		perror("Error fopen");
